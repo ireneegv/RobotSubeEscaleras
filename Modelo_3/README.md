@@ -23,17 +23,21 @@ En esta práctica hemos creado un robot que cumple con los siguientes requisitos
 | [Sensor ultrasónico HC-SR04](https://electronicaymas.com/movimiento/modulo-ultrasonido-para-arduino-700) | 1 | $I_d = 0{,}015\ \text{A}$ | - |
 | Portapilas 4×AA NiMH recargables (4,8 V, 2800 mAh) | 2 | - | - |
 
-**Batería:** el cálculo de la tensión, la capacidad y la tasa de descarga, junto con la selección final, está en la carpeta [`Bateria`](./Bateria/).
+### Selección y cálculo de la batería
 
-Para elegir la alimentación (4 pilas AA NiMH de 1,2 V y 2800 mAh en serie = 4,8 V nominales) hemos usado este cálculo para sacar la corriente máxima y la tasa de descarga necesaria, teniendo en cuenta los componentes nombrados anteriormente:
+Para alimentar cada módulo del robot se ha seleccionado un **portapilas de 4 pilas AA recargables NiMH (1,2 V – 2800 mAh)** conectadas en serie. Los cálculos detallados y hojas de características están disponibles en la carpeta [`Bateria`](./Bateria/).
 
-```
-Idis = Ia * 3 + Ib + Id = 2,0 * 3 + 0,5 + 0,015 = 6,515 A
-It = Im * 3 + Ib + Id = 0,5 * 3 + 0,5 + 0,015 = 2,015 A
+La elección se justifica en tres criterios técnicos:
 
-C = Idis / It = 6,515 / 2,015 = 3,23325062
-```
-*(Con una capacidad de 2800 mAh = 2,8 Ah, la descarga continua $I_t$ supone ~0,72C y los picos de arranque $I_{dis}$ ~2,33C, perfectamente soportados por celdas AA NiMH de alta capacidad).*
+* **1. Tensión de alimentación ($4{,}8\ \text{V}$ nominales):** Al conectar 4 celdas NiMH de $1{,}2\ \text{V}$ en serie obtenemos $4 \times 1{,}2\ \text{V} = 4{,}8\ \text{V}$ nominales (hasta $\sim 5{,}5\ \text{V}$ recién cargadas). Este voltaje entra dentro del rango operativo de los servos **MG996R** ($4{,}8\text{ V} - 7{,}2\ \text{V}$) y alimenta directamente al **ESP32 DevKit** a través del pin `VIN` ($4{,}5\text{ V} - 12\ \text{V}$), eliminando la necesidad de reguladores de tensión externos.
+
+* **2. Corriente de consumo y tasa de descarga ($C$):** En el módulo principal (3 servos en funcionamiento simultáneo, 1 ESP32 y 1 sensor ultrasónico), las corrientes de trabajo ($I_t$) y de pico en arranque ($I_{dis}$) son:
+  * **Corriente de pico en arranque:** $I_{dis} = I_a \cdot 3 + I_b + I_d = 2{,}0 \cdot 3 + 0{,}5 + 0{,}015 = \mathbf{6{,}515\ \text{A}}$
+  * **Corriente continua de trabajo:** $I_t = I_m \cdot 3 + I_b + I_d = 0{,}5 \cdot 3 + 0{,}5 + 0{,}015 = \mathbf{2{,}015\ \text{A}}$
+  * **Relación pico / nominal:** $I_{dis} / I_t = 6{,}515 / 2{,}015 = \mathbf{3{,}23}$
+  * **Tasa de descarga con capacidad de $2800\ \text{mAh}$ ($2{,}8\ \text{Ah}$):** descarga continua de $2{,}015 / 2{,}8 \approx \mathbf{0{,}72\text{C}}$ y descarga en pico de $6{,}515 / 2{,}8 \approx \mathbf{2{,}33\text{C}}$. Se ha optado por química **NiMH recargable** frente a pilas alcalinas convencionales debido a su baja resistencia interna, lo que permite soportar picos de hasta $2{,}33\text{C}$ sin caídas bruscas de tensión que provoquen el reinicio del ESP32.
+
+* **3. Autonomía estimada:** $\text{Autonomía} = \frac{2{,}8\ \text{Ah}}{2{,}015\ \text{A}} \approx \mathbf{1{,}39\ \text{h}}$ ($\sim 83\ \text{minutos teóricos}$). En condiciones reales de operación con ciclos de carga al subir peldaños, garantiza entre **45 y 60 minutos** de funcionamiento continuo.
 
 # PESOS APROXIMADOS: 
 

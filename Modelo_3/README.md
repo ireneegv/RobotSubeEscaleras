@@ -27,15 +27,17 @@ En esta práctica hemos creado un robot que cumple con los siguientes requisitos
 
 Para alimentar cada módulo del robot se ha seleccionado un **portapilas de 4 pilas AA recargables NiMH (1,2 V – 2800 mAh)** conectadas en serie. 
 
+La elección se justifica en tres criterios técnicos:
+
 * **1. Tensión de alimentación ($4{,}8\ \text{V}$ nominales):** Al conectar 4 celdas NiMH de $1{,}2\ \text{V}$ en serie obtenemos $4 \times 1{,}2\ \text{V} = 4{,}8\ \text{V}$ nominales (hasta $\sim 5{,}5\ \text{V}$ recién cargadas). Este voltaje entra dentro del rango operativo de los servos **MG996R** ($4{,}8\text{ V} - 7{,}2\ \text{V}$) y alimenta directamente al **ESP32 DevKit** a través del pin `VIN` ($4{,}5\text{ V} - 12\ \text{V}$), eliminando la necesidad de reguladores de tensión externos.
 
-* **2. Corriente de consumo y tasa de descarga ($C$):** En el módulo principal (3 servos en funcionamiento simultáneo, 1 ESP32 y 1 sensor ultrasónico), las corrientes de trabajo ($I_t$) y de pico en arranque ($I_{dis}$) son:
-  * **Corriente de pico en arranque:** $I_{dis} = I_a \cdot 3 + I_b + I_d = 2{,}0 \cdot 3 + 0{,}5 + 0{,}015 = \mathbf{6{,}515\ \text{A}}$
-  * **Corriente continua de trabajo:** $I_t = I_m \cdot 3 + I_b + I_d = 0{,}5 \cdot 3 + 0{,}5 + 0{,}015 = \mathbf{2{,}015\ \text{A}}$
-  * **Relación pico / nominal:** $I_{dis} / I_t = 6{,}515 / 2{,}015 = \mathbf{3{,}23}$
-  * **Tasa de descarga con capacidad de $2800\ \text{mAh}$ ($2{,}8\ \text{Ah}$):** descarga continua de $2{,}015 / 2{,}8 \approx \mathbf{0{,}72\text{C}}$ y descarga en pico de $6{,}515 / 2{,}8 \approx \mathbf{2{,}33\text{C}}$. Se ha optado por química **NiMH recargable** frente a pilas alcalinas convencionales debido a su baja resistencia interna, lo que permite soportar picos de hasta $2{,}33\text{C}$ sin caídas bruscas de tensión que provoquen el reinicio del ESP32.
+* **2. Corriente de consumo y tasa de descarga ($C$):** En el módulo principal (3 servos en funcionamiento simultáneo y 1 ESP32, sin sensor ultrasónico), las corrientes de trabajo ($I_t$) y de pico en arranque ($I_{dis}$) son:
+  * **Corriente de pico en arranque:** $I_{dis} = I_a \cdot 3 + I_b = 2{,}0 \cdot 3 + 0{,}5 = \mathbf{6{,}5\ \text{A}}$
+  * **Corriente continua de trabajo:** $I_t = I_m \cdot 3 + I_b = 0{,}5 \cdot 3 + 0{,}5 = \mathbf{2{,}0\ \text{A}}$
+  * **Relación pico / nominal:** $I_{dis} / I_t = 6{,}5 / 2{,}0 = \mathbf{3{,}25}$
+  * **Tasa de descarga con capacidad de $2800\ \text{mAh}$ ($2{,}8\ \text{Ah}$):** descarga continua de $2{,}0 / 2{,}8 \approx \mathbf{0{,}71\text{C}}$ y descarga en pico de $6{,}5 / 2{,}8 \approx \mathbf{2{,}32\text{C}}$. Se ha optado por química **NiMH recargable** frente a pilas alcalinas convencionales debido a su baja resistencia interna, lo que permite soportar picos de hasta $2{,}32\text{C}$ sin caídas bruscas de tensión que provoquen el reinicio del ESP32.
 
-* **3. Autonomía estimada:** $\text{Autonomía} = \frac{2{,}8\ \text{Ah}}{2{,}015\ \text{A}} \approx \mathbf{1{,}39\ \text{h}}$ ($\sim 83\ \text{minutos teóricos}$). En condiciones reales de operación con ciclos de carga al subir peldaños, garantiza entre **45 y 60 minutos** de funcionamiento continuo.
+* **3. Autonomía estimada:** $\text{Autonomía} = \frac{2{,}8\ \text{Ah}}{2{,}0\ \text{A}} = \mathbf{1{,}40\ \text{h}}$ ($84\ \text{minutos teóricos}$). En condiciones reales de operación con ciclos de carga al subir peldaños, garantiza entre **45 y 60 minutos** de funcionamiento continuo.
 
 # PESOS APROXIMADOS: 
 

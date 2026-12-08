@@ -79,6 +79,10 @@ La elección se justifica en tres criterios técnicos:
 
 <img width="1423" height="1818" alt="esquematico_1_bb" src="https://github.com/user-attachments/assets/88dfe178-2947-4a02-83bb-5b8df8392401" />
 
+# CIRCUITO SOPORTE:
+
+<img width="1672" height="2270" alt="esquematico_2_bb" src="https://github.com/user-attachments/assets/ca41721b-c29b-4622-841e-55ffe0acec0a" />
+
 
 # VIDEO SIMULACIÓN: 
 https://github.com/user-attachments/assets/e7b172c3-d4eb-400a-bb99-c79db4da110a

@@ -25,9 +25,7 @@ En esta práctica hemos creado un robot que cumple con los siguientes requisitos
 
 ### Selección y cálculo de la batería
 
-Para alimentar cada módulo del robot se ha seleccionado un **portapilas de 4 pilas AA recargables NiMH (1,2 V – 2800 mAh)** conectadas en serie. Los cálculos detallados y hojas de características están disponibles en la carpeta [`Bateria`](./Bateria/).
-
-La elección se justifica en tres criterios técnicos:
+Para alimentar cada módulo del robot se ha seleccionado un **portapilas de 4 pilas AA recargables NiMH (1,2 V – 2800 mAh)** conectadas en serie. 
 
 * **1. Tensión de alimentación ($4{,}8\ \text{V}$ nominales):** Al conectar 4 celdas NiMH de $1{,}2\ \text{V}$ en serie obtenemos $4 \times 1{,}2\ \text{V} = 4{,}8\ \text{V}$ nominales (hasta $\sim 5{,}5\ \text{V}$ recién cargadas). Este voltaje entra dentro del rango operativo de los servos **MG996R** ($4{,}8\text{ V} - 7{,}2\ \text{V}$) y alimenta directamente al **ESP32 DevKit** a través del pin `VIN` ($4{,}5\text{ V} - 12\ \text{V}$), eliminando la necesidad de reguladores de tensión externos.
 

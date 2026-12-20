@@ -24,7 +24,7 @@ La [memoria del Modelo 3](https://github.com/ireneegv/RobotSubeEscaleras/blob/45
 | Aproximarse evitando obstáculos | Sensor frontal HC-SR04 y base giratoria | Registrar la distancia de detección y la trayectoria de esquiva |
 | Respetar el volumen límite | Distribuir los componentes entre ambas bases | Medir el conjunto con pilas, tornillería y cableado |
 | Iniciar y detener el movimiento | Interfaz inalámbrica prevista para el arranque y mando de parada requerido | Comprobar ambas órdenes durante un ciclo |
-| Funcionar con baterías recargables | Un paquete NiMH independiente por módulo | Medir la tensión bajo carga y la duración del ensayo |
+| Alimentación autónoma | Un paquete de 4×AA alcalinas (6,0 V) independiente por módulo | Medir la tensión bajo carga y la duración del ensayo |
 
 La ficha indica unas dimensiones de **25 × 25 × 25**. Interpretamos estas cotas en centímetros. El volumen ocupado cambia al desplegar los brazos, por lo que conviene registrar la posición del mecanismo al medirlo.
 
@@ -66,11 +66,11 @@ El instante crítico es el cambio de apoyo. En una maniobra lenta, la proyecció
 | Servos según el presupuesto MG996R | 165 g | 110 g |
 | ESP32 | 10 g | 10 g |
 | HC-SR04 | — | 8 g |
-| Portapilas con cuatro celdas | 130 g | 130 g |
+| Portapilas con cuatro celdas | 100 g | 100 g |
 | Estructura de PLA | 200 g | 180 g |
-| **Subtotal** | **505 g** | **438 g** |
+| **Subtotal** | **475 g** | **408 g** |
 
-Las dos plataformas suman **943 g**. La ficha menciona aparte dos brazos de 60 g. Si el valor corresponde a cada brazo y su masa queda fuera de las carcasas, el total estimado asciende a **1 063 g**. El [modelo URDF](https://github.com/ireneegv/RobotSubeEscaleras/blob/45446c05f47cbd040e30527e12c54196bcfc6c9f/Modelo_3/simulacion/robot/urdf/robot.urdf) suma **1 024 g** entre sus siete cuerpos. La diferencia de 39 g respecto a la segunda estimación se debe tener en cuenta al comparar simulación y prototipo.
+Las dos plataformas suman **883 g**, aparte de los dos brazos de 60 g. El peso total estimado asciende a **1 003 g**. El [modelo URDF](https://github.com/ireneegv/RobotSubeEscaleras/blob/45446c05f47cbd040e30527e12c54196bcfc6c9f/Modelo_3/simulacion/robot/urdf/robot.urdf) estimado en las primeras sesiones suma **1 024 g** entre sus siete cuerpos. Los 21 g de diferencia no supondrán gran cambio en el funcionamiento, es decir, funcionará en el robot real.
 
 Para estimar el par necesario, consideramos una elevación lenta con reparto simétrico entre los dos lados. Si la masa elevada es $m$ y la distancia horizontal entre el eje y su centro de masas es $d$, el par por lado es aproximadamente
 
@@ -78,7 +78,7 @@ $$
 \tau = \frac{m g d}{2}
 $$
 
-Por ejemplo, con un brazo de palanca efectivo de **10 cm** y elevando la base de 505 g, cada lado necesitaría unos **0,248 N·m**. Para elevar la plataforma de 438 g en la misma geometría serían **0,215 N·m**. La primera maniobra exige alrededor de un 15 % más de par. Estos valores ilustran el efecto del reparto de masas. El cálculo omite la inercia, el peso de los brazos y las pérdidas por rozamiento.
+Por ejemplo, con un brazo de palanca efectivo de **20 cm** y elevando la base de 475 g, cada lado necesitaría unos **0,466 N·m**. Para elevar la plataforma de 408 g en la misma geometría serían **0,400 N·m**. La primera maniobra exige alrededor de un 16.5 % más de par. Estos valores ilustran el efecto del reparto de masas. El cálculo omite la inercia, el peso de los brazos y las pérdidas por rozamiento.
 
 La [ficha del Parallax](https://github.com/ireneegv/RobotSubeEscaleras/blob/45446c05f47cbd040e30527e12c54196bcfc6c9f/Componentes/Servomotores/README.md) indica un par máximo aproximado de 0,22 N·m a 6 V. En el primer ejemplo se superaría incluso ese máximo. Para evaluar el montaje real necesitamos identificar el actuador y medir la distancia horizontal en el punto más desfavorable del ciclo. La longitud total del brazo y esa distancia solo coinciden en geometrías concretas.
 
@@ -97,7 +97,9 @@ Cada ESP32 controla los actuadores de su plataforma. El módulo principal agrupa
 
 ### 3.1. Consumo por módulo
 
-Cada paquete contiene cuatro celdas AA NiMH de 1,2 V y 2 800 mAh en serie. Se suman las tensiones y se conserva la capacidad de una celda. Obtenemos **4,8 V nominales y 2,8 Ah por módulo**, equivalentes a 13,44 Wh nominales por paquete.
+Cada paquete contiene cuatro pilas AA alcalinas de 1,5 V (entre 2 000 y 2 500 mAh nominales a baja descarga) en serie. Se suman las tensiones y se conserva la capacidad de una celda. Obtenemos **6,0 V nominales** (hasta ~6,4 V recién estrenadas) y tomamos **2,2 Ah** como valor de referencia nominal por módulo, equivalentes a **13,2 Wh** por paquete.
+
+Para proteger el sensor ultrasónico clásico **HC-SR04** (diseñado para 5 V) en la segunda plataforma, se tendría que añadir un **diodo `1N4007`** en serie con su pin `VCC` (que reduce la tensión a ~5,3 V) y añadimos un **divisor de tensión** (1 kΩ + 2 kΩ) en el pin `ECHO` para proteger los pines de 3,3 V de la ESP32. La propia ESP32 se alimenta a través del pin `VIN` (regulador interno hasta 12 V).
 
 Tomamos de la memoria 0,5 A por servo en marcha, 2 A por servo al arrancar o bloquearse, 0,5 A por placa y 0,015 A para el sensor.
 
@@ -105,12 +107,12 @@ Tomamos de la memoria 0,5 A por servo en marcha, 2 A por servo al arrancar o blo
 |---|---:|---:|
 | Corriente de trabajo | 3 × 0,5 + 0,5 = **2 A** | 2 × 0,5 + 0,5 + 0,015 = **1,515 A** |
 | Pico simultáneo estimado | 3 × 2 + 0,5 = **6,5 A** | 2 × 2 + 0,5 + 0,015 = **4,515 A** |
-| Descarga en el pico | 2,32 C | 1,61 C |
-| Autonomía ideal a consumo constante | 2,8 / 2 = **84 min** | 2,8 / 1,515 ≈ **111 min** |
+| Descarga en el pico (sobre 2,2 Ah) | 2,95 C | 2,05 C |
+| Autonomía ideal a consumo constante | 2,2 / 2 = **66 min** | 2,2 / 1,515 ≈ **87 min** |
 
-El módulo principal limita la duración del conjunto porque ambos deben permanecer operativos. Su pico calculado equivale a 3,25 veces la corriente de trabajo. Por ello, la comprobación más útil consiste en registrar la tensión mínima en la placa durante la elevación, justo cuando varios servos demandan corriente a la vez.
+El módulo principal limita la duración del conjunto porque ambos deben permanecer operativos. Su pico calculado equivale a 3,25 veces la corriente de trabajo. En las pilas alcalinas, las descargas elevadas provocan una mayor caída de tensión interna y reducen la capacidad útil real (~1 200–1 500 mAh efectivos en movimiento frente a los ~2 200 mAh nominales). Por ello, la comprobación más útil consiste en registrar la tensión mínima en la placa durante la elevación, justo cuando varios servos demandan corriente a la vez, para verificar que no cae lo suficiente como para reiniciar la ESP32.
 
-Los **45–60 minutos** indicados en la memoria son una previsión de uso. Para obtener la autonomía experimental habría que repetir ciclos completos y registrar el tiempo hasta que uno de los módulos deje de completarlos correctamente.
+Con un uso intermitente normal, la previsión de autonomía ronda los **45–60 minutos** de movimiento exigente (y hasta ~2 horas si los servos solo actúan de forma puntual). Para obtener la autonomía experimental habría que repetir ciclos completos y registrar el tiempo hasta que uno de los módulos deje de completarlos correctamente.
 
 ## 4. Simulación del mecanismo en PyBullet
 

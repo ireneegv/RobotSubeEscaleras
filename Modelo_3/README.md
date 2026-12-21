@@ -86,3 +86,16 @@ La elección se justifica en tres criterios técnicos:
 
 # VIDEO SIMULACIÓN: 
 https://github.com/user-attachments/assets/e7b172c3-d4eb-400a-bb99-c79db4da110a
+
+# VIDEO: 
+
+
+https://github.com/user-attachments/assets/31dec757-7490-4354-b773-b1b88d65a536
+
+
+https://github.com/user-attachments/assets/f3f985ac-e9cf-4c78-a536-13a3fb463bdd
+
+
+https://github.com/user-attachments/assets/8354764e-fad1-4b4d-9e0a-f159a48c13a8
+
+

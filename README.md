@@ -39,3 +39,6 @@ Por este motivo, en una entrega temprana puede aparecer contenido relacionado co
 
 La simulación permitirá estudiar el comportamiento de los mecanismos y detectar posibles problemas antes de pasar a la fabricación del prototipo.
 
+## Presentación
+
+https://canva.link/5tkrh8ai64rrhkk
